@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance Management System</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Marathi:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --accent: #7c3aed;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --warning-text: #92400e;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --radius: 12px;
+      --radius-sm: 6px;
+      --font-sans: 'Outfit', 'Noto Sans Marathi', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, var(--slate-50), var(--slate-100));
+      color: var(--slate-800);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--slate-100);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--slate-300);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--slate-400);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    /* Header Design */
+    header {
+      background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+      color: white;
+      padding: 28px 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .brand-title h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      background: linear-gradient(to right, #ffffff, #c7d2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title p {
+      font-size: 0.9rem;
+      color: var(--slate-400);
+      font-weight: 400;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    /* Language Switcher */
+    .lang-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      padding: 2px;
+      display: flex;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+
+    .lang-option {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-400);
+      transition: all 0.2s ease;
+      border-radius: 20px;
+    }
+
+    .lang-option.active {
+      background: white;
+      color: var(--slate-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Navigation Tabs */
+    nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      background: var(--slate-200);
+      padding: 6px;
+      border-radius: var(--radius);
+      width: max-content;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      border-radius: calc(var(--radius) - 4px);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--slate-900);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .tab-btn.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Panel States */
+    .panel {
+      display: none;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grid layout for columns */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .roster-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        width: 100%;
+        overflow-x: auto;
+      }
+    }
+
+    /* Card Styling */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      background: var(--slate-50);
+      color: var(--slate-900);
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+    }
+
+    .btn-secondary:hover {
+      background: var(--slate-200);
+      color: var(--slate-900);
+    }
+
+    .btn-icon-only {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--slate-50);
+      color: var(--slate-600);
+      font-weight: 600;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--slate-200);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--slate-100);
+      color: var(--slate-800);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: rgba(248, 250, 252, 0.7);
+    }
+
+    .roll-badge {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--slate-600);
+      background: var(--slate-100);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    /* Search and Filtering */
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .search-wrapper input {
+      padding-left: 36px;
+    }
+
+    .search-wrapper::before {
+      content: '🔍';
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: var(--slate-400);
+    }
+
+    /* Monthly Attendance Grid Layout */
+    .grid-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .month-picker-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-arrow {
+      background: white;
+      border: 1px solid var(--slate-200);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-arrow:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-300);
+    }
+
+    .month-input {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      background: white;
+      color: var(--slate-900);
+    }
+
+    .quick-actions-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--slate-50);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      flex-wrap: wrap;
+    }
+
+    .quick-actions-bar span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .action-btn-sm {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background: white;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn-sm:hover {
+      background: var(--slate-100);
+    }
+
+    .action-btn-sm.p-all {
+      border-color: var(--success);
+      color: var(--success-text);
+      background: var(--success-bg);
+    }
+    .action-btn-sm.p-all:hover {
+      background: #d1fae5;
+    }
+
+    .action-btn-sm.a-all {
+      border-color: var(--danger);
+      color: var(--danger-text);
+      background: var(--danger-bg);
+    }
+    .action-btn-sm.a-all:hover {
+      background: #fee2e2;
+    }
+
+    /* Grid Table Specific Sticky Columns */
+    .attendance-scroll-container {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      background: white;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      max-height: 600px;
+    }
+
+    .grid-table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .grid-table th, .grid-table td {
+      text-align: center;
+      padding: 8px;
+      border-right: 1px solid var(--slate-100);
+      font-size: 0.82rem;
+    }
+
+    .grid-table th {
+      border-bottom: 2px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--slate-50);
+    }
+
+    /* Sticky Roster details on the left */
+    .grid-table .sticky-col-roll {
+      position: sticky;
+      left: 0;
+      background: white;
+      z-index: 5;
+      min-width: 50px;
+      max-width: 50px;
+      border-right: 2px solid var(--slate-200) !important;
+      text-align: center;
+    }
+
+    .grid-table .sticky-col-name {
+      position: sticky;
+      left: 50px;
+      background: white;
+      z-index: 5;
+      min-width: 140px;
+      max-width: 180px;
+      text-align: left;
+      border-right: 2px solid var(--slate-200) !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    /* Header sticky index adjustments */
+    .grid-table th.sticky-col-roll {
+      z-index: 12;
+      background: var(--slate-100);
+    }
+    .grid-table th.sticky-col-name {
+      z-index: 12;
+      background: var(--slate-100);
+      text-align: left;
+    }
+
+    /* Day columns and headers */
+    .day-col {
+      min-width: 38px;
+      width: 38px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .day-header {
+      cursor: pointer;
+      transition: background 0.15s ease;
+      font-family: var(--font-mono);
+    }
+
+    .day-header:hover {
+      background: var(--slate-200);
+    }
+
+    /* Cell Marks */
+    .cell-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .cell-mark.status-empty {
+      background: var(--slate-50);
+      color: var(--slate-400);
+      border: 1.5px dashed var(--slate-300);
+    }
+    .cell-mark.status-empty:hover {
+      background: var(--slate-100);
+      color: var(--slate-600);
+      border-color: var(--slate-400);
+    }
+
+    .cell-mark.status-p {
+      background: var(--success);
+      color: white;
+      box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+    }
+    .cell-mark.status-a {
+      background: var(--danger);
+      color: white;
+      box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+    }
+    .cell-mark.status-l {
+      background: var(--warning);
+      color: white;
+      box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+    }
+
+    /* Total Summaries on the right side */
+    .total-col {
+      min-width: 45px;
+      font-weight: 600;
+      background: var(--slate-50);
+      font-family: var(--font-mono);
+    }
+
+    .total-col-rate {
+      min-width: 60px;
+      font-weight: 700;
+      background: var(--slate-50);
+      font-family: var(--font-mono);
+      border-left: 2px solid var(--slate-200) !important;
+    }
+
+    .total-badge-p { color: var(--success-text); }
+    .total-badge-a { color: var(--danger-text); }
+    .total-badge-l { color: var(--warning-text); }
+    
+    .rate-badge {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+    .rate-badge.good { background: var(--success-bg); color: var(--success-text); }
+    .rate-badge.warning { background: var(--warning-bg); color: var(--warning-text); }
+    .rate-badge.poor { background: var(--danger-bg); color: var(--danger-text); }
+
+    /* Legend elements */
+    .legend-bar {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-size: 0.8rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--slate-600);
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Stats Grid */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .stat-details h4 {
+      font-size: 0.8rem;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .stat-details div {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    /* Charts/Visual Bars */
+    .chart-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .chart-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .chart-label {
+      width: 80px;
+      font-weight: 500;
+      color: var(--slate-600);
+    }
+
+    .chart-track {
+      flex: 1;
+      height: 12px;
+      background: var(--slate-100);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chart-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.5s ease-out;
+    }
+
+    .chart-value {
+      width: 45px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    /* Empty rosters visual */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--slate-400);
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .empty-state-text {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    /* Toast Notification system */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--slate-900);
+      color: white;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-xl);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-success-icon {
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    /* Modal Confirmation Dialog */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: var(--radius);
+      max-width: 450px;
+      width: calc(100% - 32px);
+      padding: 24px;
+      box-shadow: var(--shadow-xl);
+      transform: scale(0.9);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.show .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 12px;
+    }
+
+    .modal-body {
+      color: var(--slate-600);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .modal-actions button {
+      width: auto;
+    }
+
+    /* Auto Saving Status Ring in header */
+    .save-status-container {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--slate-400);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .save-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      position: relative;
+    }
+
+    .save-dot.syncing {
+      background: var(--warning);
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* Below 75% warning flag */
+    .poor-attendance-list {
+      margin-top: 14px;
+    }
+
+    .poor-student-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--danger-bg);
+      border-left: 3px solid var(--danger);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .poor-student-info {
+      font-weight: 500;
+      color: var(--danger-text);
+    }
+
+    .poor-student-college {
+      font-size: 0.75rem;
+      color: var(--slate-400);
+    }
+
+    .poor-student-rate {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--danger-text);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header>
+    <div class="brand-title">
+      <h1 id="lbl-title">Student Attendance Management System</h1>
+      <p id="lbl-subtitle">Modern Attendance Tracking Ledger</p>
+    </div>
+    
+    <div class="header-controls">
+      <!-- Autosave Status Indicator -->
+      <div class="save-status-container">
+        <span class="save-dot" id="saveDot"></span>
+        <span id="lbl-save-status">Autosaved</span>
+      </div>
+
+      <!-- Language Pill Toggle -->
+      <div class="lang-toggle" onclick="toggleLanguage()">
+        <span class="lang-option" id="lang-en">EN</span>
+        <span class="lang-option" id="lang-mr">मराठी</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs Navigation -->
+  <nav>
+    <button class="tab-btn active" data-tab="roster" id="tab-roster-btn">
+      📋 Student Roster
+    </button>
+    <button class="tab-btn" data-tab="grid" id="tab-grid-btn">
+      📅 Monthly Grid
+    </button>
+    <button class="tab-btn" data-tab="analytics" id="tab-analytics-btn">
+      📊 Reports &amp; Export
+    </button>
+  </nav>
+
+  <!-- PANEL 1: ROSTER -->
+  <div class="panel active" id="panel-roster">
+    <div class="roster-grid">
+      <!-- Left side: Add student form -->
+      <div class="card">
+        <h2 class="card-title" id="lbl-add-student">Add New Student</h2>
+        
+        <div class="form-group">
+          <label for="studentName" id="lbl-name-input">Student Name / विद्यार्थ्याचे नाव</label>
+          <input type="text" id="studentName" class="form-input" placeholder="Full Name">
+        </div>
+
+        <div class="form-group">
+          <label for="rollNo" id="lbl-roll-input">Roll Number / रोल नंबर</label>
+          <input type="text" id="rollNo" class="form-input" placeholder="Roll Number">
+        </div>
+
+        <div class="form-group">
+          <label for="collegeName" id="lbl-college-input">College Name / कॉलेजचे नाव</label>
+          <input type="text" id="collegeName" class="form-input" placeholder="College Name">
+        </div>
+
+        <button class="btn btn-primary" id="addStudentBtn" onclick="handleAddStudent()">
+          <span>Add Student / विद्यार्थी जोडा</span>
+        </button>
+      </div>
+
+      <!-- Right side: Student list table -->
+      <div class="card">
+        <div class="card-title">
+          <span id="lbl-roster-header">Registered Students</span>
+          <span class="roll-badge" id="rosterCount">0</span>
+        </div>
+
+        <!-- Search wrapper -->
+        <div class="filter-bar">
+          <div class="search-wrapper">
+            <input type="text" id="rosterSearch" class="form-input" placeholder="Search..." oninput="renderRosterTable()">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table id="rosterTable">
+            <thead>
+              <tr>
+                <th style="width: 10%;" id="th-roll">Roll No</th>
+                <th style="width: 45%;" id="th-name">Student Name</th>
+                <th style="width: 35%;" id="th-college">College</th>
+                <th style="width: 10%; text-align: center;" id="th-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+          <div class="empty-state" id="rosterEmpty" style="display: none;">
+            <div class="empty-state-icon">👤</div>
+            <div class="empty-state-text" id="lbl-no-students">No students added yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: MONTHLY ATTENDANCE GRID -->
+  <div class="panel" id="panel-grid">
+    <div class="card" style="margin-bottom: 16px;">
+      <div class="grid-controls">
+        <!-- Month picking elements -->
+        <div class="month-picker-container">
+          <button class="nav-arrow" onclick="adjustMonth(-1)">◀</button>
+          <input type="month" id="gridMonth" class="month-input" onchange="handleMonthChange()">
+          <button class="nav-arrow" onclick="adjustMonth(1)">▶</button>
+        </div>
+
+        <!-- Quick actions and batch markings -->
+        <div class="quick-actions-bar">
+          <span id="lbl-bulk-action">Bulk Day Action:</span>
+          <input type="date" id="bulkDate" class="form-input" style="width: 130px; padding: 4px 8px; font-size: 0.82rem;">
+          <button class="action-btn-sm p-all" onclick="bulkMark('P')" id="btn-bulk-p">Mark Present</button>
+          <button class="action-btn-sm a-all" onclick="bulkMark('A')" id="btn-bulk-a">Mark Absent</button>
+          <button class="action-btn-sm" onclick="bulkMark('')" id="btn-bulk-clear">Clear Day</button>
+        </div>
+      </div>
+
+      <!-- Main attendance sheet layout -->
+      <div class="attendance-scroll-container">
+        <table class="grid-table" id="attendanceGridTable">
+          <thead>
+            <!-- Generated dynamically by JS to include sticky headers and 1-31 columns -->
+          </thead>
+          <tbody>
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Legend details -->
+      <div class="legend-bar">
+        <div class="legend-item">
+          <span class="legend-dot" style="background: var(--success);"></span>
+          <span id="leg-p">P = Present</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background: var(--danger);"></span>
+          <span id="leg-a">A = Absent</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background: var(--warning);"></span>
+          <span id="leg-l">L = Late</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="border: 1.5px dashed var(--slate-300); background: var(--slate-50)"></span>
+          <span id="leg-un">— = Unmarked</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: ANALYTICS & EXPORT -->
+  <div class="panel" id="panel-analytics">
+    <!-- Statistic counters -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-details">
+          <h4 id="stat-lbl-students">Total Students</h4>
+          <div id="stat-total-students">0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-details">
+          <h4 id="stat-lbl-rate">Avg. Attendance Rate</h4>
+          <div id="stat-avg-rate">0%</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-details">
+          <h4 id="stat-lbl-days">Days Logged</h4>
+          <div id="stat-days-logged">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="roster-grid">
+      <!-- Left card: Chart details and CSV downloader -->
+      <div class="card">
+        <h2 class="card-title" id="lbl-monthly-summary">Monthly Summary Actions</h2>
+        
+        <div class="chart-container">
+          <h3 style="font-size: 0.9rem; font-weight: 600; color: var(--slate-700); margin-bottom: 8px;" id="lbl-dist">Attendance Distribution</h3>
+          
+          <div class="chart-bar-row">
+            <div class="chart-label" id="bar-lbl-p">Present (P)</div>
+            <div class="chart-track"><div class="chart-fill" id="bar-fill-p" style="background: var(--success); width: 0%;"></div></div>
+            <div class="chart-value" id="bar-val-p">0%</div>
+          </div>
+
+          <div class="chart-bar-row">
+            <div class="chart-label" id="bar-lbl-a">Absent (A)</div>
+            <div class="chart-track"><div class="chart-fill" id="bar-fill-a" style="background: var(--danger); width: 0%;"></div></div>
+            <div class="chart-value" id="bar-val-a">0%</div>
+          </div>
+
+          <div class="chart-bar-row">
+            <div class="chart-label" id="bar-lbl-l">Late (L)</div>
+            <div class="chart-track"><div class="chart-fill" id="bar-fill-l" style="background: var(--warning); width: 0%;"></div></div>
+            <div class="chart-value" id="bar-val-l">0%</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 12px;">
+          <button class="btn btn-primary" onclick="downloadMonthlyCSV()" id="btn-dl-month">
+            📥 Download Monthly Attendance CSV
+          </button>
+          <button class="btn btn-secondary" onclick="downloadAllTimeBackupCSV()" id="btn-dl-all">
+            📦 Download All-Time CSV Backup
+          </button>
+        </div>
+      </div>
+
+      <!-- Right card: Low attendance flags list -->
+      <div class="card">
+        <h2 class="card-title" style="color: var(--danger-text);" id="lbl-poor-title">⚠️ Attention Required (Below 75%)</h2>
+        <p style="font-size: 0.85rem; color: var(--slate-400); margin-bottom: 12px;" id="lbl-poor-subtitle">List of students whose attendance is critical this month.</p>
+        
+        <div class="poor-attendance-list" id="poorAttendanceList">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmation Dialog -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-card">
+    <div class="modal-header" id="lbl-modal-title">Delete Student Confirmation</div>
+    <div class="modal-body" id="lbl-modal-body">Are you sure you want to delete this student and all their history?</div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" style="width: auto;" onclick="closeDeleteModal()" id="btn-modal-cancel">Cancel</button>
+      <button class="btn btn-danger" style="width: auto; background: var(--danger); color: white;" onclick="confirmDeleteStudent()" id="btn-modal-confirm">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Toast Message system -->
+<div class="toast-box" id="toastBox">
+  <span class="toast-success-icon">✓</span>
+  <span id="toastMessage">Done!</span>
+</div>
+
+<!-- Backend logic & persistence -->
+<script>
+  // ---------- Localization settings ----------
+  let currentLang = 'en';
+
+  // ---------- Application state ----------
+  let students = []; // array of objects: {id, name, roll, college}
+  let monthData = {}; // key: YYYY-MM-DD, value: { studentId: 'P' | 'A' | 'L' }
+  let studentToDelete = null;
+
+  // ---------- DOM Utility hooks ----------
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  // Translation bundle
+  const i18n = {
+    en: {
+      title: "Student Attendance Management System",
+      subtitle: "Modern Attendance Tracking Ledger",
+      rosterTab: "📋 Student Roster",
+      gridTab: "📅 Monthly Grid",
+      analyticsTab: "📊 Reports & Export",
+      addStudent: "Add New Student",
+      studentNamePlaceholder: "Full Name",
+      rollPlaceholder: "Roll Number",
+      collegePlaceholder: "College Name",
+      addBtn: "Add Student",
+      rosterHeader: "Registered Students",
+      noStudents: "No students added yet. Add students in the form above.",
+      deleteConfirm: "Are you sure you want to delete this student and their entire attendance record?",
+      confirmYes: "Yes, Delete",
+      confirmNo: "Cancel",
+      rollCol: "Roll No",
+      nameCol: "Student Name",
+      collegeCol: "College Name",
+      actionsCol: "Actions",
+      selectMonth: "Select Month",
+      markAllPresent: "Mark All Present",
+      markAllAbsent: "Mark All Absent",
+      resetMonth: "Clear Day",
+      presentLegend: "P = Present",
+      absentLegend: "A = Absent",
+      lateLegend: "L = Late",
+      unmarkedLegend: "— = Unmarked",
+      monthlySummary: "Monthly Summary Actions",
+      exportBtn: "📥 Download Monthly Attendance CSV",
+      backupBtn: "📦 Download All-Time CSV Backup",
+      statsHeader: "Overview Statistics",
+      totalStudents: "Total Students",
+      avgAttendance: "Avg. Attendance Rate",
+      daysRecorded: "Days Logged",
+      attendanceTrend: "Attendance Distribution",
+      toastAdded: "Student added successfully!",
+      toastDeleted: "Student removed!",
+      toastSaved: "Attendance autosaved!",
+      toastReset: "Month attendance cleared!",
+      toastAllPresent: "All students marked Present!",
+      toastAllAbsent: "All students marked Absent!",
+      searchPlaceholder: "Search students...",
+      studentNameLabel: "Student Name / विद्यार्थ्याचे नाव",
+      rollNoLabel: "Roll Number / रोल नंबर",
+      collegeNameLabel: "College Name / कॉलेजचे नाव",
+      deleteBtn: "Delete",
+      bulkTitle: "Bulk Day Action:",
+      bulkPresent: "Mark Present",
+      bulkAbsent: "Mark Absent",
+      bulkClear: "Clear Day",
+      alertAttention: "⚠️ Attention Required (Below 75%)",
+      alertSubtitle: "List of students whose attendance is critical this month.",
+      modalHeader: "Delete Student Confirmation",
+      noCritical: "No students below 75% attendance. Great job!"
+    },
+    mr: {
+      title: "विद्यार्थी हजेरी व्यवस्थापन प्रणाली",
+      subtitle: "आधुनिक मासिक हजेरी पत्रक",
+      rosterTab: "📋 विद्यार्थ्यांची यादी",
+      gridTab: "📅 मासिक हजेरी तक्ता",
+      analyticsTab: "📊 अहवाल व डाउनलोड",
+      addStudent: "नवीन विद्यार्थी जोडा",
+      studentNamePlaceholder: "विद्यार्थ्याचे नाव",
+      rollPlaceholder: "रोल नंबर",
+      collegePlaceholder: "कॉलेजचे नाव",
+      addBtn: "विद्यार्थी जोडा",
+      rosterHeader: "नोंदणीकृत विद्यार्थी",
+      noStudents: "अद्याप एकही विद्यार्थी जोडलेला नाही. वरील फॉर्ममध्ये माहिती भरा.",
+      deleteConfirm: "तुम्हाला खात्री आहे का की तुम्ही हा विद्यार्थी आणि त्याचा हजेरीचा सर्व डेटा डिलीट करू इच्छिता?",
+      confirmYes: "होय, डिलीट करा",
+      confirmNo: "रद्द करा",
+      rollCol: "रोल क्र.",
+      nameCol: "विद्यार्थ्याचे नाव",
+      collegeCol: "कॉलेज",
+      actionsCol: "क्रिया",
+      selectMonth: "महिना निवडा",
+      markAllPresent: "सर्व हजर (P)",
+      markAllAbsent: "सर्व गैरहजर (A)",
+      resetMonth: "हजेरी पुसा",
+      presentLegend: "P = हजर (Present)",
+      absentLegend: "A = गैरहजर (Absent)",
+      lateLegend: "L = उशिरा (Late)",
+      unmarkedLegend: "— = नोंद नाही",
+      monthlySummary: "मासिक हजेरी अहवाल",
+      exportBtn: "📥 मासिक हजेरी CSV डाउनलोड करा",
+      backupBtn: "📦 सर्व हजेरी CSV डाउनलोड करा",
+      statsHeader: "हजेरीची सांख्यिकी",
+      totalStudents: "एकूण विद्यार्थी",
+      avgAttendance: "सरासरी हजेरी प्रमाण",
+      daysRecorded: "एकूण नोंदवलेले दिवस",
+      attendanceTrend: "हजेरीचे वर्गीकरण",
+      toastAdded: "विद्यार्थी यशस्वीरित्या जोडला गेला!",
+      toastDeleted: "विद्यार्थी काढला गेला!",
+      toastSaved: "हजेरी ऑटो-सेव्ह झाली!",
+      toastReset: "या महिन्याची हजेरी साफ केली!",
+      toastAllPresent: "सर्व विद्यार्थ्यांना हजर मार्क केले!",
+      toastAllAbsent: "सर्व विद्यार्थ्यांना गैरहजर मार्क केले!",
+      searchPlaceholder: "नाव किंवा कॉलेजने शोधा...",
+      studentNameLabel: "विद्यार्थ्याचे नाव / Student Name",
+      rollNoLabel: "रोल नंबर / Roll Number",
+      collegeNameLabel: "कॉलेजचे नाव / College Name",
+      deleteBtn: "डिलीट",
+      bulkTitle: "दिवसाची हजेरी (एकत्र):",
+      bulkPresent: "हजर करा",
+      bulkAbsent: "गैरहजर करा",
+      bulkClear: "हजेरी पुसा",
+      alertAttention: "⚠️ लक्ष द्या (हजेरी ७५% पेक्षा कमी)",
+      alertSubtitle: "या महिन्यात ज्या विद्यार्थ्यांची हजेरी चिंताजनक आहे अशा विद्यार्थ्यांची यादी.",
+      modalHeader: "विद्यार्थी डिलीट करण्याची पुष्टी",
+      noCritical: "७५% हजेरीपेक्षा कमी कोणताही विद्यार्थी नाही. उत्कृष्ट काम!"
+    }
+  };
+
+  // Switch display language
+  function updateUILanguage() {
+    const t = i18n[currentLang];
+    
+    // Header
+    $('#lbl-title').textContent = t.title;
+    $('#lbl-subtitle').textContent = t.subtitle;
+    
+    // Tabs
+    $('#tab-roster-btn').innerHTML = t.rosterTab;
+    $('#tab-grid-btn').innerHTML = t.gridTab;
+    $('#tab-analytics-btn').innerHTML = t.analyticsTab;
+    
+    // Roster panel
+    $('#lbl-add-student').textContent = t.addStudent;
+    $('#studentName').placeholder = t.studentNamePlaceholder;
+    $('#rollNo').placeholder = t.rollPlaceholder;
+    $('#collegeName').placeholder = t.collegePlaceholder;
+    $('#lbl-name-input').textContent = t.studentNameLabel;
+    $('#lbl-roll-input').textContent = t.rollNoLabel;
+    $('#lbl-college-input').textContent = t.collegeNameLabel;
+    $('#addStudentBtn span').textContent = t.addBtn;
+    $('#lbl-roster-header').textContent = t.rosterHeader;
+    $('#rosterSearch').placeholder = t.searchPlaceholder;
+    $('#lbl-no-students').textContent = t.noStudents;
+    
+    $('#th-roll').textContent = t.rollCol;
+    $('#th-name').textContent = t.nameCol;
+    $('#th-college').textContent = t.collegeCol;
+    $('#th-actions').textContent = t.actionsCol;
+
+    // Grid panel
+    $('#lbl-bulk-action').textContent = t.bulkTitle;
+    $('#btn-bulk-p').textContent = t.bulkPresent;
+    $('#btn-bulk-a').textContent = t.bulkAbsent;
+    $('#btn-bulk-clear').textContent = t.bulkClear;
+    $('#leg-p').textContent = t.presentLegend;
+    $('#leg-a').textContent = t.absentLegend;
+    $('#leg-l').textContent = t.lateLegend;
+    $('#leg-un').textContent = t.unmarkedLegend;
+
+    // Analytics panel
+    $('#stat-lbl-students').textContent = t.totalStudents;
+    $('#stat-lbl-rate').textContent = t.avgAttendance;
+    $('#stat-lbl-days').textContent = t.daysRecorded;
+    $('#lbl-monthly-summary').textContent = t.monthlySummary;
+    $('#lbl-dist').textContent = t.attendanceTrend;
+    $('#btn-dl-month').textContent = t.exportBtn;
+    $('#btn-dl-all').textContent = t.backupBtn;
+    $('#lbl-poor-title').textContent = t.alertAttention;
+    $('#lbl-poor-subtitle').textContent = t.alertSubtitle;
+    
+    // Modal
+    $('#lbl-modal-title').textContent = t.modalHeader;
+    $('#lbl-modal-body').textContent = t.deleteConfirm;
+    $('#btn-modal-cancel').textContent = t.confirmNo;
+    $('#btn-modal-confirm').textContent = t.confirmYes;
+
+    // Re-render widgets so texts change correctly
+    renderRosterTable();
+    buildGridHeader();
+    renderGridRows();
+    renderAnalytics();
+  }
+
+  function toggleLanguage() {
+    currentLang = currentLang === 'en' ? 'mr' : 'en';
+    localStorage.setItem('attendance_lang', currentLang);
+    
+    $('#lang-en').classList.toggle('active', currentLang === 'en');
+    $('#lang-mr').classList.toggle('active', currentLang === 'mr');
+    
+    updateUILanguage();
+  }
+
+  // ---------- Unified Local Storage + Window Container Storage Fallbacks ----------
+  async function getStudents() {
+    if (window.storage && typeof window.storage.get === 'function') {
+      try {
+        const r = await window.storage.get('students', false);
+        return r ? JSON.parse(r.value) : [];
+      } catch (e) { console.error(e); }
+    }
+    try {
+      const r = localStorage.getItem('students');
+      return r ? JSON.parse(r) : [];
+    } catch (e) { return []; }
+  }
+
+  async function setStudents(list) {
+    if (window.storage && typeof window.storage.set === 'function') {
+      try {
+        await window.storage.set('students', JSON.stringify(list), false);
+        return;
+      } catch (e) { console.error(e); }
+    }
+    try {
+      localStorage.setItem('students', JSON.stringify(list));
+    } catch (e) { console.error(e); }
+  }
+
+  async function getAttendance(dateStr) {
+    if (window.storage && typeof window.storage.get === 'function') {
+      try {
+        const r = await window.storage.get('attendance:' + dateStr, false);
+        return r ? JSON.parse(r.value) : {};
+      } catch (e) { console.error(e); }
+    }
+    try {
+      const r = localStorage.getItem('attendance:' + dateStr);
+      return r ? JSON.parse(r) : {};
+    } catch (e) { return {}; }
+  }
+
+  async function setAttendance(dateStr, record) {
+    showSyncingState(true);
+    if (window.storage && typeof window.storage.set === 'function') {
+      try {
+        await window.storage.set('attendance:' + dateStr, JSON.stringify(record), false);
+        showSyncingState(false);
+        return;
+      } catch (e) { console.error(e); }
+    }
+    try {
+      localStorage.setItem('attendance:' + dateStr, JSON.stringify(record));
+    } catch (e) {}
+    setTimeout(() => showSyncingState(false), 300);
+  }
+
+  async function listAttendanceDates() {
+    if (window.storage && typeof window.storage.list === 'function') {
+      try {
+        const r = await window.storage.list('attendance:', false);
+        return r ? r.keys.map(k => k.replace('attendance:', '')).sort() : [];
+      } catch (e) { console.error(e); }
+    }
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('attendance:')) {
+          keys.push(k.replace('attendance:', ''));
+        }
+      }
+      return keys.sort();
+    } catch (e) { return []; }
+  }
+
+  // Visual status showing save state
+  function showSyncingState(isSyncing) {
+    const dot = $('#saveDot');
+    const label = $('#lbl-save-status');
+    if (isSyncing) {
+      dot.classList.add('syncing');
+      label.textContent = currentLang === 'en' ? 'Saving…' : 'जतन होत आहे…';
+    } else {
+      dot.classList.remove('syncing');
+      label.textContent = currentLang === 'en' ? 'Autosaved' : 'ऑटो-सेव्हड';
+    }
+  }
+
+  // Custom Toast Message System
+  function showToast(msg) {
+    const t = $('#toastBox');
+    $('#toastMessage').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // Unique ID maker
+  function makeId() {
+    return 'std_' + Math.random().toString(36).substring(2, 9);
+  }
+
+  // Date formatted as YYYY-MM-DD
+  function getTodayString() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // ---------- Navigation Handling ----------
+  $$('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('.tab-btn').forEach(b => b.classList.remove('active'));
+      $$('.panel').forEach(p => p.classList.remove('active'));
+      
+      btn.classList.add('active');
+      const targetPanel = $('#panel-' + btn.dataset.tab);
+      if (targetPanel) targetPanel.classList.add('active');
+
+      if (btn.dataset.tab === 'grid') {
+        loadMonthAttendanceData();
+      } else if (btn.dataset.tab === 'analytics') {
+        loadMonthAttendanceData().then(() => renderAnalytics());
+      }
+    });
+  });
+
+  // ---------- ROSTER MANAGEMENT ----------
+  async function handleAddStudent() {
+    const name = $('#studentName').value.trim();
+    const roll = $('#rollNo').value.trim();
+    const college = $('#collegeName').value.trim();
+
+    if (!name) {
+      showToast(currentLang === 'en' ? "Please enter a student name." : "कृपया विद्यार्थ्याचे नाव प्रविष्ट करा.");
+      return;
+    }
+
+    const newStd = {
+      id: makeId(),
+      name: name,
+      roll: roll || '—',
+      college: college || '—'
+    };
+
+    students.push(newStd);
+    await setStudents(students);
+    
+    // Clear inputs
+    $('#studentName').value = '';
+    $('#rollNo').value = '';
+    $('#collegeName').value = '';
+
+    showToast(i18n[currentLang].toastAdded);
+    renderRosterTable();
+  }
+
+  function renderRosterTable() {
+    const searchVal = $('#rosterSearch').value.toLowerCase().trim();
+    const tbody = $('#rosterTable tbody');
+    tbody.innerHTML = '';
+
+    // Filter students
+    const filtered = students.filter(s => 
+      s.name.toLowerCase().includes(searchVal) || 
+      s.college.toLowerCase().includes(searchVal) ||
+      s.roll.toLowerCase().includes(searchVal)
+    );
+
+    $('#rosterCount').textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      $('#rosterEmpty').style.display = 'block';
+      $('#rosterTable').style.display = 'none';
+      return;
+    }
+
+    $('#rosterEmpty').style.display = 'none';
+    $('#rosterTable').style.display = 'table';
+
+    filtered.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><span class="roll-badge">${escapeHtml(s.roll)}</span></td>
+        <td style="font-weight: 600; color: var(--slate-900);">${escapeHtml(s.name)}</td>
+        <td>${escapeHtml(s.college)}</td>
+        <td style="text-align: center;">
+          <button class="btn-icon-only btn-danger" onclick="triggerDeleteStudent('${s.id}')" title="${i18n[currentLang].deleteBtn}">
+            🗑️
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Deletion logic
+  function triggerDeleteStudent(id) {
+    studentToDelete = id;
+    $('#confirmModal').classList.add('show');
+  }
+
+  function closeDeleteModal() {
+    $('#confirmModal').classList.remove('show');
+    studentToDelete = null;
+  }
+
+  async function confirmDeleteStudent() {
+    if (!studentToDelete) return;
+
+    // Filter out student
+    students = students.filter(s => s.id !== studentToDelete);
+    await setStudents(students);
+
+    showToast(i18n[currentLang].toastDeleted);
+    closeDeleteModal();
+    renderRosterTable();
+  }
+
+  // ---------- MONTHLY GRID MANAGEMENT ----------
+  function adjustMonth(offset) {
+    const val = $('#gridMonth').value; // YYYY-MM
+    if (!val) return;
+    const [year, month] = val.split('-').map(Number);
+    const d = new Date(year, month - 1 + offset, 1);
+    
+    const nextMonthStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    $('#gridMonth').value = nextMonthStr;
+    handleMonthChange();
+  }
+
+  async function handleMonthChange() {
+    await loadMonthAttendanceData();
+    
+    // Preset bulk action date to the first of the month or today if today falls in the month
+    const activeMonth = $('#gridMonth').value;
+    const today = getTodayString();
+    if (today.startsWith(activeMonth)) {
+      $('#bulkDate').value = today;
+    } else {
+      $('#bulkDate').value = activeMonth + '-01';
+    }
+
+    // Set min & max dates in date picker to force selection within the month
+    const [yearStr, monthStr] = activeMonth.split('-');
+    const maxDays = new Date(Number(yearStr), Number(monthStr), 0).getDate();
+    $('#bulkDate').min = `${activeMonth}-01`;
+    $('#bulkDate').max = `${activeMonth}-${maxDays}`;
+  }
+
+  // Read whole month's attendance records into local memory
+  async function loadMonthAttendanceData() {
+    const val = $('#gridMonth').value; // YYYY-MM
+    if (!val) return;
+    
+    const [yearStr, monthStr] = val.split('-');
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const daysInMonth = new Date(year, month, 0).getDate();
+
+    monthData = {};
+    const loadPromises = [];
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${val}-${String(d).padStart(2, '0')}`;
+      const p = getAttendance(dateStr).then(rec => {
+        monthData[dateStr] = rec;
+      });
+      loadPromises.push(p);
+    }
+
+    await Promise.all(loadPromises);
+    buildGridHeader();
+    renderGridRows();
+  }
+
+  // Generate day-by-day table headers
+  function buildGridHeader() {
+    const val = $('#gridMonth').value;
+    if (!val) return;
+    const [yearStr, monthStr] = val.split('-');
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const daysInMonth = new Date(year, month, 0).getDate();
+
+    const tHead = $('#attendanceGridTable thead');
+    tHead.innerHTML = '';
+
+    const tr = document.createElement('tr');
+    
+    // Sticky headers
+    const thRoll = document.createElement('th');
+    thRoll.className = 'sticky-col-roll';
+    thRoll.textContent = i18n[currentLang].rollCol;
+    tr.appendChild(thRoll);
+
+    const thName = document.createElement('th');
+    thName.className = 'sticky-col-name';
+    thName.textContent = i18n[currentLang].nameCol;
+    tr.appendChild(thName);
+
+    const thCollege = document.createElement('th');
+    thCollege.textContent = i18n[currentLang].collegeCol;
+    tr.appendChild(thCollege);
+
+    // Days column
+    for (let d = 1; d <= daysInMonth; d++) {
+      const th = document.createElement('th');
+      th.className = 'day-col day-header';
+      th.textContent = d;
+      const dateStr = `${val}-${String(d).padStart(2, '0')}`;
+      th.title = formatDateStringNice(dateStr);
+      th.onclick = () => selectDayForBulkAction(dateStr);
+      tr.appendChild(th);
+    }
+
+    // Summary headers
+    const thP = document.createElement('th');
+    thP.className = 'total-col total-badge-p';
+    thP.textContent = 'P';
+    tr.appendChild(thP);
+
+    const thA = document.createElement('th');
+    thA.className = 'total-col total-badge-a';
+    thA.textContent = 'A';
+    tr.appendChild(thA);
+
+    const thL = document.createElement('th');
+    thL.className = 'total-col total-badge-l';
+    thL.textContent = 'L';
+    tr.appendChild(thL);
+
+    const thRate = document.createElement('th');
+    thRate.className = 'total-col-rate';
+    thRate.textContent = '%';
+    tr.appendChild(thRate);
+
+    tHead.appendChild(tr);
+  }
+
+  function selectDayForBulkAction(dateStr) {
+    $('#bulkDate').value = dateStr;
+    showToast(currentLang === 'en' ? `Selected day ${dateStr.slice(-2)} for bulk actions.` : `एकत्र हजेरीसाठी दिवस ${dateStr.slice(-2)} निवडला गेला.`);
+  }
+
+  function formatDateStringNice(str) {
+    const d = new Date(str + 'T00:00:00');
+    return d.toLocaleDateString(currentLang === 'en' ? 'en-US' : 'mr-IN', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  // Draw Grid row entries
+  function renderGridRows() {
+    const val = $('#gridMonth').value;
+    if (!val) return;
+    const [yearStr, monthStr] = val.split('-');
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const daysInMonth = new Date(year, month, 0).getDate();
+
+    const tbody = $('#attendanceGridTable tbody');
+    tbody.innerHTML = '';
+
+    if (students.length === 0) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = daysInMonth + 7;
+      td.innerHTML = `<div class="empty-state">${i18n[currentLang].noStudents}</div>`;
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+
+    students.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.id = `row-${s.id}`;
+
+      // Sticky cells
+      const tdRoll = document.createElement('td');
+      tdRoll.className = 'sticky-col-roll';
+      tdRoll.innerHTML = `<span class="roll-badge">${escapeHtml(s.roll)}</span>`;
+      tr.appendChild(tdRoll);
+
+      const tdName = document.createElement('td');
+      tdName.className = 'sticky-col-name';
+      tdName.textContent = s.name;
+      tdName.title = s.name;
+      tr.appendChild(tdName);
+
+      // College name
+      const tdCollege = document.createElement('td');
+      tdCollege.textContent = s.college;
+      tdCollege.style.textAlign = 'left';
+      tdCollege.style.whiteSpace = 'nowrap';
+      tr.appendChild(tdCollege);
+
+      // Calculate totals inline
+      let pCount = 0, aCount = 0, lCount = 0;
+
+      // 1-31 cell points
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${val}-${String(d).padStart(2, '0')}`;
+        const mark = (monthData[dateStr] && monthData[dateStr][s.id]) || '';
+
+        if (mark === 'P') pCount++;
+        else if (mark === 'A') aCount++;
+        else if (mark === 'L') lCount++;
+
+        const td = document.createElement('td');
+        td.className = 'day-col';
+        
+        const badge = document.createElement('span');
+        badge.className = `cell-mark status-${mark ? mark.toLowerCase() : 'empty'}`;
+        badge.textContent = mark || '—';
+        badge.title = `${s.name} - Day ${d}: ${mark || 'Unmarked'}`;
+        badge.onclick = () => cycleCellAttendance(s.id, dateStr, badge);
+        
+        td.appendChild(badge);
+        tr.appendChild(td);
+      }
+
+      // Add summary counters
+      const tdP = document.createElement('td');
+      tdP.className = 'total-col total-badge-p';
+      tdP.id = `tot-p-${s.id}`;
+      tdP.textContent = pCount;
+      tr.appendChild(tdP);
+
+      const tdA = document.createElement('td');
+      tdA.className = 'total-col total-badge-a';
+      tdA.id = `tot-a-${s.id}`;
+      tdA.textContent = aCount;
+      tr.appendChild(tdA);
+
+      const tdL = document.createElement('td');
+      tdL.className = 'total-col total-badge-l';
+      tdL.id = `tot-l-${s.id}`;
+      tdL.textContent = lCount;
+      tr.appendChild(tdL);
+
+      const tdRate = document.createElement('td');
+      tdRate.className = 'total-col-rate';
+      tdRate.id = `tot-rate-${s.id}`;
+      
+      const totalMarked = pCount + aCount + lCount;
+      const rate = totalMarked > 0 ? Math.round((pCount / totalMarked) * 100) : 0;
+      
+      let rateClass = 'poor';
+      if (rate >= 85) rateClass = 'good';
+      else if (rate >= 75) rateClass = 'warning';
+
+      tdRate.innerHTML = `<span class="rate-badge ${rateClass}">${totalMarked > 0 ? rate + '%' : '—'}</span>`;
+      tr.appendChild(tdRate);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Interactive toggle cell values
+  async function cycleCellAttendance(stdId, dateStr, badgeElement) {
+    if (!monthData[dateStr]) {
+      monthData[dateStr] = {};
+    }
+
+    const currentMark = monthData[dateStr][stdId] || '';
+    let nextMark = '';
+
+    if (currentMark === '') nextMark = 'P';
+    else if (currentMark === 'P') nextMark = 'A';
+    else if (currentMark === 'A') nextMark = 'L';
+    else if (currentMark === 'L') nextMark = '';
+
+    // Update in-memory
+    monthData[dateStr][stdId] = nextMark;
+
+    // Update UI badge instantly
+    badgeElement.className = `cell-mark status-${nextMark ? nextMark.toLowerCase() : 'empty'}`;
+    badgeElement.textContent = nextMark || '—';
+    badgeElement.title = `Day ${dateStr.slice(-2)}: ${nextMark || 'Unmarked'}`;
+
+    // Recalculate and update the row total counters instantly
+    updateRowCounters(stdId);
+
+    // Save background
+    await setAttendance(dateStr, monthData[dateStr]);
+  }
+
+  // Recalculate row totals instantly
+  function updateRowCounters(stdId) {
+    const val = $('#gridMonth').value;
+    if (!val) return;
+    const [yearStr, monthStr] = val.split('-');
+    const daysInMonth = new Date(Number(yearStr), Number(monthStr), 0).getDate();
+
+    let pCount = 0, aCount = 0, lCount = 0;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${val}-${String(d).padStart(2, '0')}`;
+      const mark = (monthData[dateStr] && monthData[dateStr][stdId]) || '';
+      if (mark === 'P') pCount++;
+      else if (mark === 'A') aCount++;
+      else if (mark === 'L') lCount++;
+    }
+
+    $(`#tot-p-${stdId}`).textContent = pCount;
+    $(`#tot-a-${stdId}`).textContent = aCount;
+    $(`#tot-l-${stdId}`).textContent = lCount;
+
+    const totalMarked = pCount + aCount + lCount;
+    const rate = totalMarked > 0 ? Math.round((pCount / totalMarked) * 100) : 0;
+    
+    let rateClass = 'poor';
+    if (rate >= 85) rateClass = 'good';
+    else if (rate >= 75) rateClass = 'warning';
+
+    $(`#tot-rate-${stdId}`).innerHTML = `<span class="rate-badge ${rateClass}">${totalMarked > 0 ? rate + '%' : '—'}</span>`;
+  }
+
+  // Bulk Apply options
+  async function bulkMark(status) {
+    const dStr = $('#bulkDate').value;
+    if (!dStr) {
+      showToast(currentLang === 'en' ? "Please select a date." : "कृपया तारीख निवडा.");
+      return;
+    }
+
+    if (students.length === 0) return;
+
+    if (!monthData[dStr]) {
+      monthData[dStr] = {};
+    }
+
+    students.forEach(s => {
+      if (status) {
+        monthData[dStr][s.id] = status;
+      } else {
+        delete monthData[dStr][s.id];
+      }
+    });
+
+    // Save and re-draw
+    await setAttendance(dStr, monthData[dStr]);
+    renderGridRows();
+
+    if (status === 'P') showToast(i18n[currentLang].toastAllPresent);
+    else if (status === 'A') showToast(i18n[currentLang].toastAllAbsent);
+    else showToast(currentLang === 'en' ? "Cleared attendance for day!" : "या दिवसाची हजेरी साफ केली!");
+  }
+
+  // ---------- ANALYTICS & STATS CALCULATIONS ----------
+  function renderAnalytics() {
+    const val = $('#gridMonth').value;
+    if (!val) return;
+    const [yearStr, monthStr] = val.split('-');
+    const daysInMonth = new Date(Number(yearStr), Number(monthStr), 0).getDate();
+
+    $('#stat-total-students').textContent = students.length;
+
+    let grandP = 0, grandA = 0, grandL = 0, grandMarked = 0;
+    let daysWithRecords = 0;
+    const studentStats = {};
+
+    students.forEach(s => {
+      studentStats[s.id] = { p: 0, a: 0, l: 0 };
+    });
+
+    // Loop through dates
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${val}-${String(d).padStart(2, '0')}`;
+      const dayRec = monthData[dateStr] || {};
+      const keys = Object.keys(dayRec);
+
+      if (keys.length > 0) {
+        daysWithRecords++;
+      }
+
+      keys.forEach(stdId => {
+        if (studentStats[stdId]) {
+          const mark = dayRec[stdId];
+          if (mark === 'P') { grandP++; studentStats[stdId].p++; grandMarked++; }
+          else if (mark === 'A') { grandA++; studentStats[stdId].a++; grandMarked++; }
+          else if (mark === 'L') { grandL++; studentStats[stdId].l++; grandMarked++; }
+        }
+      });
+    }
+
+    $('#stat-days-logged').textContent = daysWithRecords;
+
+    // Avg Rate
+    const avgRate = grandMarked > 0 ? Math.round((grandP / grandMarked) * 100) : 0;
+    $('#stat-avg-rate').textContent = grandMarked > 0 ? avgRate + '%' : '—';
+
+    // Distribution Bars
+    const pctP = grandMarked > 0 ? Math.round((grandP / grandMarked) * 100) : 0;
+    const pctA = grandMarked > 0 ? Math.round((grandA / grandMarked) * 100) : 0;
+    const pctL = grandMarked > 0 ? Math.round((grandL / grandMarked) * 100) : 0;
+
+    $('#bar-fill-p').style.width = pctP + '%';
+    $('#bar-val-p').textContent = pctP + '%';
+
+    $('#bar-fill-a').style.width = pctA + '%';
+    $('#bar-val-a').textContent = pctA + '%';
+
+    $('#bar-fill-l').style.width = pctL + '%';
+    $('#bar-val-l').textContent = pctL + '%';
+
+    // Low Attendance Students list (< 75%)
+    const criticalListDiv = $('#poorAttendanceList');
+    criticalListDiv.innerHTML = '';
+
+    let hasCritical = false;
+
+    students.forEach(s => {
+      const stats = studentStats[s.id];
+      const sumMarked = stats.p + stats.a + stats.l;
+      const rate = sumMarked > 0 ? Math.round((stats.p / sumMarked) * 100) : 0;
+
+      if (sumMarked > 0 && rate < 75) {
+        hasCritical = true;
+        const row = document.createElement('div');
+        row.className = 'poor-student-row';
+        row.innerHTML = `
+          <div>
+            <div class="poor-student-info">${escapeHtml(s.name)} (Roll: ${escapeHtml(s.roll)})</div>
+            <div class="poor-student-college">${escapeHtml(s.college)}</div>
+          </div>
+          <div class="poor-student-rate">${rate}%</div>
+        `;
+        criticalListDiv.appendChild(row);
+      }
+    });
+
+    if (!hasCritical) {
+      criticalListDiv.innerHTML = `
+        <div style="text-align: center; color: var(--slate-400); padding: 20px 0; font-size: 0.9rem;">
+          ${i18n[currentLang].noCritical}
+        </div>
+      `;
+    }
+  }
+
+  // ---------- CSV EXPORTS ----------
+  function downloadMonthlyCSV() {
+    const val = $('#gridMonth').value;
+    if (!val) return;
+    const [yearStr, monthStr] = val.split('-');
+    const daysInMonth = new Date(Number(yearStr), Number(monthStr), 0).getDate();
+
+    if (students.length === 0) {
+      showToast(currentLang === 'en' ? "Roster is empty." : "विद्यार्थी यादी रिकामी आहे.");
+      return;
+    }
+
+    // Build header row
+    const headers = [
+      i18n[currentLang].rollCol,
+      i18n[currentLang].nameCol,
+      i18n[currentLang].collegeCol
+    ];
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      headers.push(`Day ${d}`);
+    }
+
+    headers.push('Present (P)', 'Absent (A)', 'Late (L)', 'Rate %');
+
+    const csvRows = [headers];
+
+    // Build data rows
+    students.forEach(s => {
+      const row = [s.roll, s.name, s.college];
+      let p = 0, a = 0, l = 0;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${val}-${String(d).padStart(2, '0')}`;
+        const mark = (monthData[dateStr] && monthData[dateStr][s.id]) || '';
+        
+        row.push(mark || '-');
+
+        if (mark === 'P') p++;
+        else if (mark === 'A') a++;
+        else if (mark === 'L') l++;
+      }
+
+      const totalMarked = p + a + l;
+      const rate = totalMarked > 0 ? Math.round((p / totalMarked) * 100) : 0;
+
+      row.push(p, a, l, totalMarked > 0 ? `${rate}%` : '-');
+      csvRows.push(row);
+    });
+
+    const csvContent = csvRows.map(r => r.map(cell => {
+      const text = String(cell).replace(/"/g, '""');
+      return /[",\n]/.test(text) ? `"${text}"` : text;
+    }).join(',')).join('\n');
+
+    triggerDownload(csvContent, `Attendance_Report_${val}.csv`);
+  }
+
+  async function downloadAllTimeBackupCSV() {
+    const dates = await listAttendanceDates();
+    if (students.length === 0 || dates.length === 0) {
+      showToast(currentLang === 'en' ? "No data found to backup." : "बॅकअपसाठी कोणताही डेटा उपलब्ध नाही.");
+      return;
+    }
+
+    const studentMap = {};
+    students.forEach(s => { studentMap[s.id] = s; });
+
+    const headers = ['Date', 'Roll No', 'Student Name', 'College Name', 'Status'];
+    const csvRows = [headers];
+
+    for (const dStr of dates) {
+      const dayRec = await getAttendance(dStr);
+      for (const [sId, mark] of Object.entries(dayRec)) {
+        const s = studentMap[sId];
+        const name = s ? s.name : '(Deleted Student)';
+        const roll = s ? s.roll : '-';
+        const college = s ? s.college : '-';
+        const fullMarkName = mark === 'P' ? 'Present' : mark === 'A' ? 'Absent' : mark === 'L' ? 'Late' : mark;
+
+        csvRows.push([dStr, roll, name, college, fullMarkName]);
+      }
+    }
+
+    const csvContent = csvRows.map(r => r.map(cell => {
+      const text = String(cell).replace(/"/g, '""');
+      return /[",\n]/.test(text) ? `"${text}"` : text;
+    }).join(',')).join('\n');
+
+    triggerDownload(csvContent, `Attendance_AllTime_Backup_${getTodayString()}.csv`);
+  }
+
+  function triggerDownload(csvContent, filename) {
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(currentLang === 'en' ? "CSV File Downloaded!" : "CSV फाईल डाउनलोड झाली!");
+  }
+
+  // ---------- APP START INITIALIZATION ----------
+  async function init() {
+    // 1. Language Load
+    const storedLang = localStorage.getItem('attendance_lang');
+    if (storedLang) {
+      currentLang = storedLang;
+    }
+    $('#lang-en').classList.toggle('active', currentLang === 'en');
+    $('#lang-mr').classList.toggle('active', currentLang === 'mr');
+
+    // 2. Setup Active Month Picker
+    const today = getTodayString(); // YYYY-MM-DD
+    const activeMonth = today.slice(0, 7); // YYYY-MM
+    $('#gridMonth').value = activeMonth;
+    $('#bulkDate').value = today;
+
+    // 3. Load Roster
+    students = await getStudents();
+
+    // 4. Load month marks and draw grid
+    await loadMonthAttendanceData();
+
+    // 5. Update Translation labels
+    updateUILanguage();
+  }
+
+  // Fire Init
+  window.onload = init;
+</script>
+
+</body>
+</html>
